@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letter For My Teacher</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffe9f3,#f7d9ff);
+overflow:hidden;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* envelope */
+
+.envelope{
+width:820px;
+height:520px;
+background:#ff9bb3;
+position:relative;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff7aa2;
+clip-path:polygon(0 0,100% 0,50% 60%);
+transform-origin:top;
+transition:0.8s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* letter */
+
+.letter{
+position:absolute;
+width:94%;
+height:94%;
+background:white;
+left:3%;
+top:3%;
+border-radius:12px;
+padding:30px;
+transform:translateY(40px);
+opacity:0;
+transition:1s;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+overflow-y:auto;
+}
+
+.open .letter{
+transform:translateY(-150px);
+opacity:1;
+}
+
+/* layout */
+
+.letter-content{
+display:flex;
+gap:25px;
+align-items:flex-start;
+}
+
+
+.teacher-photo{
+width:160px;
+height:200px;
+border-radius:10px;
+object-fit:cover;
+border:3px solid #ff9bb3;
+}
+
+.text{
+flex:1;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+color:#ff4d88;
+font-size:36px;
+margin-top:0;
+}
+
+p{
+font-size:14px;
+color:#444;
+}
+
+/* bottom owner */
+
+.owner{
+margin-top:15px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.owner img{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #ff9bb3;
+}
+
+.signature{
+font-family:'Great Vibes',cursive;
+font-size:24px;
+color:#ff4d88;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+
+<div class="flap"></div>
+
+<div class="letter">
+
+<div class="letter-content">
+
+<!-- TEACHER PHOTO -->
+<img src="maam.jpg" class="teacher-photo">
+
+<div class="text">
+
+<h1>For Ma'am Sheela</h1>
+
+
+<p>
+Hi, Ma'am <b>Sheela</b> we are very grateful po na kayo ang naging teacher
+namin sa comprog. We very thankful din po sa mga lesson and understanding kahit 
+na makukulit kaming ICT-C, I'm thankful din po sa pagpapahiram samin ng mga pc kahit naglalaro
+lang kami ng mga online games sa loob ng comlab. Ma'am we hope po na naapreciate morin po yung mga efforts
+namin sa kada activities na binibigay mo, kahit na nag kokopyahan lang kami sa likod.
+And ma'am sana po iwas-iwasan po ninyo ang pagiging mainitin ang ulo kase po iyan ay nakakasama po
+sa kalusugan niyo hehe.
+
+</p>
+
+<p>
+This is a little aprreciation lang po para sa aming pinaka magandang guro sa <b>Computer Programming</b>
+ na si ma'am <b>Sheela Cadavedo</b>. We love you so much ma'am we hope your smile on your face never been last.
+ Continue growing ma'am goodluck to your journey Padayon! lang sa kinabuhi.
+</p>
+
+</div>
+
+</div>
+
+<!-- OWNER SECTION -->
+
+<div class="owner">
+
+<img src="palo.jpg">
+
+<div class="signature">
+From: Paloma Cute
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+document.getElementById("envelope").classList.toggle("open");
+}
+
+/* floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*20)+"px";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
